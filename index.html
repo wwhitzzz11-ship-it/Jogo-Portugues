@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Desafio da Acentuação</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="fx-canvas"></canvas>
+
+<div class="chalk-motif" id="chalk-motif" aria-hidden="true"></div>
+
+<!-- ============ HEADER MINI (som / tema) ============ -->
+<div class="mini-toolbar">
+  <button id="btn-sound" class="icon-btn" title="Ligar/desligar som">🔊</button>
+  <button id="btn-theme" class="icon-btn" title="Alternar tema claro/quadro-negro">🌙</button>
+</div>
+
+<main id="app">
+
+  <!-- ============ TELA INICIAL ============ -->
+  <section class="screen active" id="screen-home" data-screen="home">
+    <div class="home-card">
+      <p class="eyebrow">✎ um jogo de língua portuguesa</p>
+      <h1 class="game-title">Desafio da <span class="accent-word">Acent<span class="acute">u</span>ação</span></h1>
+      <p class="subtitle">Teste seus conhecimentos sobre acentuação e torne-se um mestre da língua portuguesa.</p>
+
+      <div class="menu-buttons">
+        <button class="btn btn-primary" data-nav="game-setup">
+          <span class="btn-icon">▶</span> Jogar
+        </button>
+        <button class="btn btn-secondary" data-nav="how-to">
+          <span class="btn-icon">📖</span> Como jogar
+        </button>
+        <button class="btn btn-secondary" data-nav="ranking">
+          <span class="btn-icon">🏆</span> Ranking
+        </button>
+        <button class="btn btn-secondary" data-nav="settings">
+          <span class="btn-icon">⚙</span> Configurações
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TELA: PRONTO PARA JOGAR ============ -->
+  <section class="screen" id="screen-game-setup" data-screen="game-setup">
+    <div class="panel-card">
+      <p class="eyebrow">antes de começar</p>
+      <h2>Prepare o giz! ✏️</h2>
+      <p class="panel-text">São <strong>30 perguntas</strong>, cada uma vale <strong>100 pontos</strong> e você tem <strong>15 segundos</strong> e <strong>3 vidas</strong>. Boa sorte!</p>
+      <div class="name-field">
+        <label for="player-name">Seu nome (para o ranking):</label>
+        <input type="text" id="player-name" maxlength="18" placeholder="Digite seu nome">
+      </div>
+      <div class="row-buttons">
+        <button class="btn btn-ghost" data-nav="home">← Voltar</button>
+        <button class="btn btn-primary" id="btn-start-game">Começar desafio ▶</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ COMO JOGAR ============ -->
+  <section class="screen" id="screen-how-to" data-screen="how-to">
+    <div class="panel-card panel-wide">
+      <p class="eyebrow">manual do jogador</p>
+      <h2>Como jogar</h2>
+      <ul class="how-list">
+        <li><span class="how-ico">❤️</span> Você começa com <strong>3 vidas</strong>. Cada resposta errada ou tempo esgotado custa 1 vida.</li>
+        <li><span class="how-ico">⏱</span> Cada pergunta tem <strong>15 segundos</strong> no cronômetro. Responda antes que o tempo acabe!</li>
+        <li><span class="how-ico">⭐</span> Toda resposta certa vale <strong>100 pontos</strong> e mostra uma explicação da regra.</li>
+        <li><span class="how-ico">📚</span> São <strong>30 perguntas</strong> sobre oxítonas, paroxítonas, proparoxítonas, hiatos e acentos diferenciais.</li>
+        <li><span class="how-ico">🥇</span> No final você recebe uma medalha de <strong>Bronze, Prata ou Ouro</strong> conforme seu desempenho.</li>
+      </ul>
+      <button class="btn btn-primary" data-nav="home">Entendi, voltar ▶</button>
+    </div>
+  </section>
+
+  <!-- ============ RANKING ============ -->
+  <section class="screen" id="screen-ranking" data-screen="ranking">
+    <div class="panel-card panel-wide">
+      <p class="eyebrow">quadro de honra</p>
+      <h2>🏆 Ranking</h2>
+      <ol class="ranking-list" id="ranking-list">
+        <!-- preenchido via JS -->
+      </ol>
+      <p class="ranking-empty" id="ranking-empty">Ninguém jogou ainda. Seja o primeiro da turma!</p>
+      <button class="btn btn-primary" data-nav="home">← Voltar ao menu</button>
+    </div>
+  </section>
+
+  <!-- ============ CONFIGURAÇÕES ============ -->
+  <section class="screen" id="screen-settings" data-screen="settings">
+    <div class="panel-card">
+      <p class="eyebrow">ajustes</p>
+      <h2>Configurações</h2>
+      <div class="setting-row">
+        <span>🔊 Efeitos sonoros</span>
+        <label class="switch">
+          <input type="checkbox" id="setting-sound" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="setting-row">
+        <span>🌙 Modo quadro-negro</span>
+        <label class="switch">
+          <input type="checkbox" id="setting-theme">
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="setting-row">
+        <span>🗑️ Apagar ranking salvo</span>
+        <button class="btn btn-danger btn-small" id="btn-clear-ranking">Apagar</button>
+      </div>
+      <button class="btn btn-primary" data-nav="home">← Voltar ao menu</button>
+    </div>
+  </section>
+
+  <!-- ============ TELA DE JOGO ============ -->
+  <section class="screen" id="screen-game" data-screen="game">
+    <div class="hud">
+      <div class="hud-item" id="hud-lives">❤️❤️❤️</div>
+      <div class="hud-item hud-progress-wrap">
+        <div class="hud-label">Pergunta <span id="hud-question-num">1</span>/30</div>
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+      </div>
+      <div class="hud-item" id="hud-score">⭐ 0</div>
+    </div>
+
+    <div class="timer-wrap">
+      <svg class="timer-ring" viewBox="0 0 100 100">
+        <circle class="timer-ring-bg" cx="50" cy="50" r="45"></circle>
+        <circle class="timer-ring-fg" id="timer-ring-fg" cx="50" cy="50" r="45"></circle>
+      </svg>
+      <div class="timer-number" id="timer-number">15</div>
+    </div>
+
+    <div class="question-card" id="question-card">
+      <h2 class="question-text" id="question-text">Carregando pergunta...</h2>
+      <div class="options-grid" id="options-grid"></div>
+      <div class="explanation-box" id="explanation-box">
+        <p id="explanation-text"></p>
+        <button class="btn btn-primary btn-small" id="btn-next-question">Próxima pergunta ▶</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GAME OVER ============ -->
+  <section class="screen" id="screen-gameover" data-screen="gameover">
+    <div class="panel-card">
+      <p class="eyebrow">fim de jogo</p>
+      <h2 class="gameover-title">💔 Game Over</h2>
+      <p class="panel-text">Você perdeu todas as vidas, mas todo mestre já quebrou o giz algumas vezes!</p>
+      <p class="gameover-score">Pontuação final: <strong id="gameover-score">0</strong></p>
+      <div class="row-buttons">
+        <button class="btn btn-secondary" data-nav="home">Voltar ao menu</button>
+        <button class="btn btn-primary" id="btn-retry-gameover">Jogar novamente ▶</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RESULTADO FINAL ============ -->
+  <section class="screen" id="screen-result" data-screen="result">
+    <div class="panel-card panel-wide">
+      <p class="eyebrow">resultado final</p>
+      <div class="medal" id="medal-emoji">🥉</div>
+      <h2 id="medal-title">Bronze</h2>
+
+      <div class="result-grid">
+        <div class="result-item"><span class="result-label">Pontuação</span><span class="result-value" id="result-score">0</span></div>
+        <div class="result-item"><span class="result-label">Acertos</span><span class="result-value" id="result-correct">0</span></div>
+        <div class="result-item"><span class="result-label">Erros</span><span class="result-value" id="result-wrong">0</span></div>
+        <div class="result-item"><span class="result-label">Precisão</span><span class="result-value" id="result-accuracy">0%</span></div>
+        <div class="result-item"><span class="result-label">Tempo total</span><span class="result-value" id="result-time">0s</span></div>
+      </div>
+
+      <div class="row-buttons">
+        <button class="btn btn-ghost" data-nav="home">Voltar ao menu</button>
+        <button class="btn btn-secondary" id="btn-review">Revisar respostas</button>
+        <button class="btn btn-primary" id="btn-retry-result">Jogar novamente ▶</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ REVISÃO DE RESPOSTAS ============ -->
+  <section class="screen" id="screen-review" data-screen="review">
+    <div class="panel-card panel-wide">
+      <p class="eyebrow">gabarito comentado</p>
+      <h2>Revisão das respostas</h2>
+      <div class="review-list" id="review-list"></div>
+      <button class="btn btn-primary" data-nav="result">← Voltar ao resultado</button>
+    </div>
+  </section>
+
+</main>
+
+<script src="questions.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
