@@ -324,6 +324,16 @@
     $("#hud-question-num").textContent = state.currentIndex + 1;
     $("#progress-fill").style.width = `${(state.currentIndex / TOTAL_QUESTIONS) * 100}%`;
 
+    const badge = $("#difficulty-badge");
+    const badgeMap = {
+      facil: { label: "🟢 Fácil", cls: "facil" },
+      medio: { label: "🟡 Médio", cls: "medio" },
+      dificil: { label: "🔴 Difícil", cls: "dificil" }
+    };
+    const badgeInfo = badgeMap[q.difficulty] || badgeMap.facil;
+    badge.textContent = badgeInfo.label;
+    badge.className = `difficulty-badge ${badgeInfo.cls}`;
+
     $("#question-text").textContent = q.question;
 
     const grid = $("#options-grid");
@@ -442,7 +452,8 @@
       correct: q.correct,
       selected: selectedIndex,
       isCorrect,
-      explanation: q.explanation
+      explanation: q.explanation,
+      difficulty: q.difficulty
     });
     if (!isCorrect) state.wrongCount++;
   }
@@ -602,8 +613,11 @@
         ? "Não respondida (tempo esgotado)"
         : `${letters[entry.selected]}) ${entry.options[entry.selected]}`;
 
+      const badgeMap = { facil: "🟢 Fácil", medio: "🟡 Médio", dificil: "🔴 Difícil" };
+      const badgeLabel = badgeMap[entry.difficulty] || "";
+
       div.innerHTML = `
-        <p class="review-q">${idx + 1}. ${escapeHtml(entry.question)}</p>
+        <p class="review-q">${idx + 1}. [${badgeLabel}] ${escapeHtml(entry.question)}</p>
         <p class="review-a ${entry.isCorrect ? "user-correct" : "user-wrong"}">Sua resposta: ${escapeHtml(userAnswerText)}</p>
         ${!entry.isCorrect ? `<p class="review-a user-correct">Correta: ${letters[entry.correct]}) ${escapeHtml(entry.options[entry.correct])}</p>` : ""}
         <p class="review-exp">${escapeHtml(entry.explanation)}</p>
